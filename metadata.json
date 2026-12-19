@@ -1,0 +1,6 @@
+{
+  "name": "BoardClock — Class 12 Exam Countdown",
+  "description": "A mobile-friendly, dark-mode exam countdown tracker for Class 12 students with red 7-day urgency alerts, Mark as Done toggles, a progress bar, and localStorage persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

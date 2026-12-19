@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #f5f7fa;
+  --surface: #ffffff;
+  --surface-subtle: #edf1f6;
+  --border-hairline: #dce2ea;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #64748b;
+  --urgent-surface: #fef2f2;
+  --urgent-border: #fca5a5;
+  --urgent-text: #dc2626;
+  --urgent-accent: #b91c1c;
+  --done-surface: #f0fdf8;
+  --done-border: #86efac;
+  --done-text: #047857;
+  --accent-track: #e2e8f0;
+  --accent-fill: #059669;
+  --cta-bg: #111827;
+  --cta-fg: #f8fafc;
+  --cta-hover: #1f2937;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0c0f14;
+  --surface: #141922;
+  --surface-subtle: #1b222e;
+  --border-hairline: #252e3d;
+  --text-primary: #f1f5f9;
+  --text-secondary: #b0bccb;
+  --text-muted: #8492a6;
+  --urgent-surface: #231418;
+  --urgent-border: #7f2935;
+  --urgent-text: #fb7185;
+  --urgent-accent: #fda4af;
+  --done-surface: #101f1b;
+  --done-border: #1e4d3f;
+  --done-text: #34d399;
+  --accent-track: #222b38;
+  --accent-fill: #34d399;
+  --cta-bg: #f1f5f9;
+  --cta-fg: #0c0f14;
+  --cta-hover: #ffffff;
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Native date input calendar picker icon contrast in dark mode */
+.dark input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.88) brightness(1.05);
+  cursor: pointer;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Motion discipline */
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-modal-in {
+  animation: modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-sheet-up,
+  .animate-modal-in,
+  .animate-backdrop-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
